@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Straw Hat Pirates - One Piece</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind theme for One Piece colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'op-gold': '#FFD700', // Gold for treasure/sun
+                        'op-red': '#E53E3E',   // Luffy's vest
+                        'op-straw': '#F6E05E', // Straw hat yellow
+                        'op-blue': '#3182CE',  // Ocean blue
+                        'op-dark': '#2D3748', // Dark background for contrast
+                        'op-gray': '#718096', // Gray for hint button
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for a slightly darker aesthetic */
+        body {
+            background-color: #1A202C; /* Dark background */
+            font-family: 'Inter', sans-serif;
+        }
+        /* Updated Hero Image URL for a more vibrant, ocean theme */
+        .hero-section {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url();
+            background-size: cover;
+            background-position: center;
+        }
+        /* Custom card hover effect */
+        .crew-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .crew-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 15px -3px rgba(255, 215, 0, 0.5), 0 4px 6px -2px rgba(255, 215, 0, 0.2);
+        }
+        /* Styling for the password input */
+        #passwordInput {
+            color: #2D3748;
+            border-color: #F6E05E;
+        }
+        #passwordInput::placeholder {
+            color: #718096;
+        }
+    </style>
+</head>
+<body class="text-white min-h-screen">
+
+    <!-- Navigation Header -->
+    <header class="bg-op-dark shadow-lg sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="text-3xl font-bold text-op-gold">
+                Straw Hat Crew
+            </div>
+            <nav class="space-x-4">
+                <a href="#crew" class="text-white hover:text-op-straw transition duration-200">The Crew</a>
+                <a href="#about" class="text-white hover:text-op-straw transition duration-200">The Dream</a>
+                <a href="#" class="bg-op-red hover:bg-red-700 text-white font-semibold py-2 px-4 rounded-full shadow-md transition duration-300">Start Your Journey</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main>
+        <section class="hero-section text-center py-20 lg:py-32 rounded-b-xl">
+            <div class="max-w-4xl mx-auto px-4">
+                <h1 class="text-5xl md:text-7xl font-extrabold mb-4 text-op-gold drop-shadow-lg">
+                    Adventure Awaits on the Grand Line
+                </h1>
+                <p class="text-xl md:text-2xl text-white mb-8">
+                    
+                </p>
+                <!-- Buttons, Password Input, and Hint for interaction -->
+                <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-4">
+                    
+                    <a href="#crew" class="bg-op-straw hover:bg-yellow-600 text-op-dark font-bold text-lg py-3 px-8 rounded-full shadow-2xl transform hover:scale-105 transition duration-300 inline-block">
+                        Meet the Crew!
+                    </a>
+
+                    <!-- Password Input & Unlock Button Group -->
+                    <div class="flex items-center space-x-2">
+                        <input type="password" id="passwordInput" placeholder="Enter Secret Code" class="p-3 rounded-full text-op-dark border-2 border-op-straw focus:ring-2 focus:ring-op-gold focus:outline-none w-48 text-center" />
+                        <button id="unlockButton" class="bg-op-blue hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-full shadow-2xl transform hover:scale-105 transition duration-300 disabled:opacity-50">
+                            Unlock
+                        </button>
+                    </div>
+
+                    <!-- New Hint Button -->
+                    <button id="hintButton" class="bg-op-gray hover:bg-gray-700 text-white font-bold py-3 px-6 rounded-full shadow-2xl transform hover:scale-105 transition duration-300">
+                        Hint
+                    </button>
+
+                    <!-- Play Audio Button (Controlled by password and audio cache) -->
+                    <button id="playAudioButton" class="bg-op-red hover:bg-red-700 text-white font-bold text-lg py-3 px-8 rounded-full shadow-2xl transform hover:scale-105 transition duration-300 inline-flex items-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+                        <span id="audioButtonText">Loading...</span>
+                    </button>
+                </div>
+                <!-- Feedback Message Area -->
+                <p id="feedbackMessage" class="mt-4 text-lg font-semibold"></p>
+            </div>
+        </section>
+
+        <!-- Crew Section (The Main Content) -->
+        <section id="crew" class="py-16 md:py-24 bg-gray-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center mb-12 text-op-red uppercase tracking-wider">
+                    The Straw Hat Pirates
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                    <!-- Crew Member Card 1: Luffy -->
+                    <div class="crew-card bg-op-dark p-6 rounded-xl shadow-xl border-t-4 border-op-red">
+                        <img src="https://placehold.co/300x300/F6E05E/E53E3E?text=LUFFY" 
+                             alt="Monkey D. Luffy" 
+                             class="w-full h-48 object-cover rounded-lg mb-4 border-2 border-op-straw">
+                        <h3 class="text-2xl font-bold text-op-straw mb-2">Monkey D. Luffy</h3>
+                        <p class="text-gray-300 text-sm italic">Captain / Future Pirate King</p>
+                        <p class="mt-4 text-gray-400">
+                            The rubber man whose ambition is to find the One Piece and become the Pirate King.
+                        </p>
+                    </div>
+
+                    <!-- Crew Member Card 2: Zoro -->
+                    <div class="crew-card bg-op-dark p-6 rounded-xl shadow-xl border-t-4 border-green-500">
+                        <img src="https://placehold.co/300x300/38A169/2D3748?text=ZORO" 
+                             alt="Roronoa Zoro" 
+                             class="w-full h-48 object-cover rounded-lg mb-4 border-2 border-green-500"
+                             onerror="this.onerror=null;this.src='https://placehold.co/300x300/10B981/2D3748?text=Zoro+Image+Error';">
+                        <h3 class="text-2xl font-bold text-green-500 mb-2">Roronoa Zoro</h3>
+                        <p class="text-gray-300 text-sm italic">Swordsman / World's Strongest</p>
+                        <p class="mt-4 text-gray-400">
+                            Wielder of the Three-Sword Style. His goal is to become the greatest swordsman in the world.
+                        </p>
+                    </div>
+
+                    <!-- Crew Member Card 3: Nami -->
+                    <div class="crew-card bg-op-dark p-6 rounded-xl shadow-xl border-t-4 border-orange-400">
+                        <img src="https://placehold.co/300x300/ED8936/2D3748?text=NAMI" 
+                             alt="Nami" 
+                             class="w-full h-48 object-cover rounded-lg mb-4 border-2 border-orange-400"
+                             onerror="this.onerror=null;this.src='https://placehold.co/300x300/FDBA74/2D3748?text=Nami+Image+Error';">
+                        <h3 class="text-2xl font-bold text-orange-400 mb-2">Nami</h3>
+                        <p class="text-gray-300 text-sm italic">Navigator / Weather Expert</p>
+                        <p class="mt-4 text-gray-400">
+                            An expert cartographer and thief. She dreams of drawing a complete map of the world.
+                        </p>
+                    </div>
+
+                    <!-- Crew Member Card 4: Sanji -->
+                    <div class="crew-card bg-op-dark p-6 rounded-xl shadow-xl border-t-4 border-yellow-700">
+                        <img src="https://placehold.co/300x300/ECC94B/2D3748?text=SANJI" 
+                             alt="Vinsmoke Sanji" 
+                             class="w-full h-48 object-cover rounded-lg mb-4 border-2 border-yellow-700"
+                             onerror="this.onerror=null;this.src='https://placehold.co/300x300/D97706/2D3748?text=Sanji+Image+Error';">
+                        <h3 class="text-2xl font-bold text-yellow-700 mb-2">Vinsmoke Sanji</h3>
+                        <p class="text-gray-300 text-sm italic">Cook / Black Leg</p>
+                        <p class="mt-4 text-gray-400">
+                            The passionate chef who fights only with his legs. His dream is to find the All Blue.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 bg-gray-800 border-t border-op-dark">
+            <div class="max-w-4xl mx-auto px-4 text-center">
+                <h2 class="text-3xl font-bold text-op-gold mb-6">The Road to Raftel</h2>
+                <p class="text-lg text-gray-300 leading-relaxed">
+                    The Straw Hat Pirates sail the seas of the New World, facing off against powerful Emperors, the World Government, and formidable foes, all in pursuit of the ultimate treasure left by Gol D. Roger, the Pirate King. Their journey is one of friendship, freedom, and unbreakable bonds, proving that the greatest adventure is the one shared with your nakama.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-op-dark py-6 mt-12 rounded-t-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-400">
+            <p>&copy; 2025 Straw Hat Fan Site. Design Inspired by the Grand Line.</p>
+        </div>
+    </footer>
+
+    <!-- CTF CHALLENGE: HIDDEN FLAG LOCATION -->
+    <!-- FLAG: Roronoa Zoro -->
+    <!-- Hint: You need to view the page source code (Ctrl+U or Cmd+Option+U) to find this. -->
+
+    <!-- JavaScript for Firebase/Auth and TTS Integration -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        
+        // Global variables for environment context
+        const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+        const apiKey = ""; // API key is provided by the execution environment
+        
+        // --- Password and State ---
+        // UPDATED: The secret word is now 'roronoa zoro'
+        const SECRET_PASSWORD = "roronoa zoro"; 
+        let cachedAudioUrl = null;
+        let isAudioReady = false; // New state to track if audio is fetched
+        let isAuthReady = false;
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        // --- DOM Elements ---
+        const playAudioButton = document.getElementById('playAudioButton');
+        const audioButtonText = document.getElementById('audioButtonText');
+        const passwordInput = document.getElementById('passwordInput');
+        const unlockButton = document.getElementById('unlockButton');
+        const feedbackMessage = document.getElementById('feedbackMessage');
+        const hintButton = document.getElementById('hintButton'); 
+
+        // --- 1. Authentication Setup ---
+        async function authenticate() {
+            try {
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                isAuthReady = true;
+                console.log("Firebase Auth successful.");
+                // After auth, start fetching audio
+                fetchAudioAndPreparePlayback();
+            } catch (error) {
+                console.error("Firebase Auth failed:", error);
+                feedbackMessage.textContent = 'Auth Error. Cannot load TTS service.';
+                feedbackMessage.classList.add('text-red-500');
+            }
+        }
+
+        // --- 2. Audio Utility Functions (Unchanged) ---
+        const writeString = (view, offset, string) => {
+            for (let i = 0; i < string.length; i++) {
+                view.setUint8(offset + i, string.charCodeAt(i));
+            }
+        };
+
+        const base64ToArrayBuffer = (base64) => {
+            const binaryString = atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        };
+
+        const pcmToWav = (pcm16, sampleRate) => {
+            const numChannels = 1;
+            const bytesPerSample = 2; // Int16Array (16-bit PCM)
+            const sampleSize = bytesPerSample * numChannels;
+
+            const buffer = new ArrayBuffer(44 + pcm16.length * bytesPerSample);
+            const view = new DataView(buffer);
+
+            // RIFF identifier
+            writeString(view, 0, 'RIFF');
+            // File size (overall size - 8)
+            view.setUint32(4, 36 + pcm16.length * bytesPerSample, true);
+            // WAVE identifier
+            writeString(view, 8, 'WAVE');
+            // fmt chunk identifier
+            writeString(view, 12, 'fmt ');
+            // fmt chunk size (16 for PCM)
+            view.setUint32(16, 16, true);
+            // Audio format (1 for PCM)
+            view.setUint16(20, 1, true);
+            // Number of channels
+            view.setUint16(22, numChannels, true);
+            // Sample rate
+            view.setUint32(24, sampleRate, true);
+            // Byte rate (SampleRate * NumChannels * BitsPerSample/8)
+            view.setUint32(28, sampleRate * sampleSize, true);
+            // Block align (NumChannels * BitsPerSample/8)
+            view.setUint16(32, sampleSize, true);
+            // Bits per sample (16)
+            view.setUint16(34, 16, true);
+            // data chunk identifier
+            writeString(view, 36, 'data');
+            // data chunk size (data.length)
+            view.setUint32(40, pcm16.length * bytesPerSample, true);
+
+            // Write PCM data (signed 16-bit integers)
+            let offset = 44;
+            for (let i = 0; i < pcm16.length; i++, offset += bytesPerSample) {
+                view.setInt16(offset, pcm16[i], true);
+            }
+
+            return new Blob([view], { type: 'audio/wav' });
+        };
+
+
+        // --- 3. TTS API Call (for initial fetch) ---
+        const fetchAudioAndPreparePlayback = async () => {
+            audioButtonText.textContent = 'Loading...';
+
+            // Use generic success phrase (GOING MERRY!)
+            const userText = "GOING MERRY!"; 
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{
+                    // Use a bright tone for success
+                    parts: [{ text: `Say in a bright and cheerful tone: ${userText}` }]
+                }],
+                generationConfig: {
+                    responseModalities: ["AUDIO"],
+                    speechConfig: {
+                        voiceConfig: {
+                            prebuiltVoiceConfig: { voiceName: "Zephyr" } // Bright voice for success
+                        }
+                    }
+                },
+            };
+            
+            const maxRetries = 5;
+            let currentRetry = 0;
+
+            while (currentRetry < maxRetries) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    const part = result?.candidates?.[0]?.content?.parts?.[0];
+                    const audioData = part?.inlineData?.data;
+                    const mimeType = part?.inlineData?.mimeType;
+                    
+                    if (!audioData || !mimeType || !mimeType.startsWith("audio/L16")) {
+                        throw new Error(`Invalid audio data/mimeType received: ${mimeType}`);
+                    }
+
+                    const sampleRateMatch = mimeType.match(/rate=(\d+)/);
+                    if (!sampleRateMatch) throw new Error("Could not determine sample rate from mimeType.");
+                    
+                    const sampleRate = parseInt(sampleRateMatch[1], 10);
+                    
+                    // Convert PCM data to WAV Blob and store URL
+                    const pcmDataBuffer = base64ToArrayBuffer(audioData);
+                    const pcm16 = new Int16Array(pcmDataBuffer);
+                    const wavBlob = pcmToWav(pcm16, sampleRate);
+                    cachedAudioUrl = URL.createObjectURL(wavBlob);
+                    
+                    isAudioReady = true;
+                    audioButtonText.textContent = 'Locked'; // Audio is ready, but button remains disabled until password unlocked
+                    feedbackMessage.textContent = 'Audio file loaded. Enter the secret code to unlock the hint.';
+                    feedbackMessage.className = 'mt-4 text-lg font-semibold text-op-straw';
+                    return; // Success, exit function
+                } catch (error) {
+                    currentRetry++;
+                    if (currentRetry < maxRetries) {
+                        const delay = Math.pow(2, currentRetry) * 1000;
+                        console.warn(`TTS cache failed (Attempt ${currentRetry}/${maxRetries}). Retrying in ${delay / 1000}s...`);
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                    } else {
+                        console.error(`TTS audio caching failed after all retries:`, error);
+                        audioButtonText.textContent = 'Failed';
+                        feedbackMessage.textContent = 'Audio loading failed. Check console for details.';
+                        feedbackMessage.classList.add('text-red-500');
+                    }
+                }
+            }
+        };
+
+        // --- 4. Password Check Logic ---
+        const checkPassword = () => {
+            if (!isAudioReady) {
+                feedbackMessage.textContent = 'Please wait for audio to finish loading.';
+                feedbackMessage.className = 'mt-4 text-lg font-semibold text-op-gold';
+                return;
+            }
+            
+            // Check against the UPDATED SECRET_PASSWORD: "roronoa zoro"
+            const enteredPassword = passwordInput.value.trim().toLowerCase();
+            
+            if (enteredPassword === SECRET_PASSWORD) {
+                playAudioButton.disabled = false;
+                passwordInput.disabled = true;
+                unlockButton.disabled = true;
+                audioButtonText.textContent = 'Play Hint!';
+                feedbackMessage.textContent = 'Success! The hidden message is unlocked. Press play!';
+                feedbackMessage.className = 'mt-4 text-lg font-semibold text-green-500';
+            } else {
+                feedbackMessage.textContent = 'Incorrect code. Try again, pirate.';
+                feedbackMessage.className = 'mt-4 text-lg font-semibold text-op-red';
+                passwordInput.value = ''; // Clear input on failure
+            }
+        };
+
+        // --- 5. New Hint Function ---
+        const showHint = () => {
+            // Hint: Refers to Zoro's three swords
+            feedbackMessage.textContent = 'Hint: The greatest swordsman wields three of them!';
+            feedbackMessage.className = 'mt-4 text-lg font-semibold text-op-blue';
+        };
+
+
+        // --- 6. Playback Function ---
+        const playCachedAudio = async () => {
+            if (!cachedAudioUrl) {
+                feedbackMessage.textContent = 'Audio file is not available.';
+                feedbackMessage.classList.add('text-red-500');
+                return;
+            }
+
+            // Disable button briefly during playback attempt
+            playAudioButton.disabled = true;
+            
+            try {
+                const audio = new Audio(cachedAudioUrl);
+                audio.play().then(() => {
+                    audioButtonText.textContent = 'Playing...';
+                    feedbackMessage.textContent = 'Playing the hidden message...';
+                    console.log("Cached audio playback started.");
+                }).catch(e => {
+                    console.error("Error during audio playback (browser restriction likely):", e);
+                    audioButtonText.textContent = 'Play Failed';
+                    feedbackMessage.textContent = 'Playback blocked. Try clicking faster or check browser policy.';
+                    // Re-enable button after failure
+                    setTimeout(() => { audioButtonText.textContent = 'Play Hint!'; playAudioButton.disabled = false; }, 3000);
+                });
+                
+                audio.onended = () => {
+                    // Re-enable button after successful playback
+                    audioButtonText.textContent = 'Play Hint!'; 
+                    playAudioButton.disabled = false;
+                    feedbackMessage.textContent = 'Message repeated. Press play again.';
+                };
+
+            } catch (e) {
+                 console.error("Failed to create or start Audio object:", e);
+                 playAudioButton.disabled = false;
+            }
+        };
+
+        // --- 7. Event Listener and Initialization ---
+        window.onload = () => {
+            // Setup Listeners
+            if (playAudioButton) {
+                playAudioButton.addEventListener('click', playCachedAudio);
+            }
+            if (unlockButton) {
+                unlockButton.addEventListener('click', checkPassword);
+            }
+            // Allow pressing Enter key in the password field
+            if (passwordInput) {
+                passwordInput.addEventListener('keypress', function (e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        checkPassword();
+                    }
+                });
+            }
+            // Hint Button Listener
+            if (hintButton) {
+                hintButton.addEventListener('click', showHint);
+            }
+
+            // Start authentication and audio loading process
+            authenticate();
+        };
+
+    </script>
+</body>
+</html>
